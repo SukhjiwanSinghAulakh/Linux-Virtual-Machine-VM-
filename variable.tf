@@ -15,7 +15,9 @@ variable "virtual_machines" {
 
     size          = string
     admin_username = string
-    public_key    = string
+    password      = optional(string)
+    public_key    = optional(string)
+
 
     image = object({
       publisher = string
