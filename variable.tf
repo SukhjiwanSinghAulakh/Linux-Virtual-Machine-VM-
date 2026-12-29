@@ -12,7 +12,7 @@ variable "virtual_machines" {
     name                  = string
     resource_group_name   = string
     network_interface_name = string
-
+    location      = string
     size          = string
     admin_username = string
     password      = optional(string)
