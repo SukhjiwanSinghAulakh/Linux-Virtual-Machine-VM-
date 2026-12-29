@@ -1,3 +1,4 @@
+
 variable "environment" {
   type = string
 
@@ -9,15 +10,13 @@ variable "environment" {
 
 variable "virtual_machines" {
   type = map(object({
-    name                  = string
-    resource_group_name   = string
+    name                   = string
+    resource_group_name    = string
     network_interface_name = string
-    location      = string
-    size          = string
-    admin_username = string
-    password      = optional(string)
-    public_key    = optional(string)
-
+    location               = string
+    size                   = string
+    admin_username         = string
+    password               = string
 
     image = object({
       publisher = string
