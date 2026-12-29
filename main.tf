@@ -1,3 +1,4 @@
+
 resource "azurerm_linux_virtual_machine" "vm" {
   for_each = var.virtual_machines
 
@@ -11,16 +12,13 @@ resource "azurerm_linux_virtual_machine" "vm" {
 
   admin_username = each.value.admin_username
 
+  admin_password = each.value.password
+
+  disable_password_authentication = false
+
   network_interface_ids = [
     data.azurerm_network_interface.nic[each.key].id
   ]
-
-  disable_password_authentication = true
-
-  admin_ssh_key {
-    username   = each.value.admin_username
-    public_key = each.value.public_key
-  }
 
   os_disk {
     caching              = each.value.os_disk.caching
